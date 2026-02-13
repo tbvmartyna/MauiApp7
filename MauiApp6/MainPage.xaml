@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp6.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Entry x:Name="NameEntry"
+                    Placeholder="Imię" />
+            <Entry x:Name="SurnameEntry"
+                   Placeholder="Nazwisko" />
+            <Entry x:Name="EmailEntry"
+                   Placeholder="E-mail" 
+                   Keyboard="Email"/>
+            <Picker x:Name="firmPicker" 
+                    Title="Wybierz firmę" 
+                    SelectedIndexChanged="OnFirmPickerChanged">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Asseco Poland GK</x:String>
+                        <x:String>Komputronik GK</x:String>
+                        <x:String>CD Projekt RED GK</x:String>
+                        <x:String>Exclusive Networks Poland GK</x:String>
+                        <x:String>Orange Polska GK</x:String>
+                        <x:String>NTT System GK</x:String>
+                        <x:String>Inna</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Label x:Name="selectedFirmLabel" 
+                   Text="Wybrana firma: Brak" 
+                   FontSize="Medium" />
+            <Label Text="Wybierz datę spotkania:" 
+                   FontSize="Medium" />
+            <DatePicker x:Name="datePicker" 
+                        MinimumDate="2026-02-13"
+                        MaximumDate="2026-02-15"/>
+            <Label Text="Wybierz godzinę spotkania:" 
+                   FontSize="Medium" />
+            <RadioButton Content="Basic(wstęp + materiały)- 200 zł" Value="200"
+                         CheckedChanged="OnPackageChecked"/>
+            <RadioButton Content="Standard (+ lunch) – 350 zł" Value="300"
+                         CheckedChanged="OnPackageChecked"/>
+            <RadioButton Content="Premium (+ warsztat) – 500 zł" Value="500"
+                         CheckedChanged="OnPackageChecked"/>
+            <Stepper x:Name="peopleStepper" 
+                     Minimum="0" 
+                     Maximum="3" 
+                     Increment="1" 
+                     Value="100"
+                     ValueChanged="PeopleStepper_ValueChanged"/>
+            <Label x:Name="peopleLabel" 
+                   Text="Liczba osób: 0" 
+                   FontSize="Medium" />
+            <Label x:Name="totalPriceLabel" 
+                   Text="Łączna cena: 0 zł" 
+                   FontSize="Medium" />
+            <Button Text="Zarejestruj się" 
+                    Clicked="OnRegisteredButtonClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
